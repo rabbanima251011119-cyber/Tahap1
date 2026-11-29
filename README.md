@@ -368,8 +368,6 @@ cat /usr/local/bin/first-login.sh
 
 ISO tidak diunggah ke GitHub karena ukurannya besar.
 
-Tautan unduhan: [tautan ISO]
-
 ## 9. Struktur Repositori
 
 ```text
