@@ -1,6 +1,6 @@
 # MedicOS
 
-Distro Linux kustom untuk **diagnostik dan rescue**, berbasis **Ubuntu 22.04.5 LTS (Jammy Jellyfish)**, dibuat dengan **Cubic**, desktop **XFCE** + LightDM.
+Distro Linux custom untuk **diagnostik dan rescue**, berbasis **Ubuntu 22.04.5 LTS (Jammy Jellyfish)**, dibuat dengan **Cubic**, desktop **XFCE** + LightDM.
 
 > Proyek Mata Kuliah Sistem Operasi, Tahap 1. Kelompok 3.
 > Dosen: Andri Dwi Utomo, S.Kom., M.T.
