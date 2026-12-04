@@ -67,24 +67,7 @@ Aset gambar (taruh di `tahap1/assets/`):
 | Wallpaper desktop dan login | `wallpaper-distro.png` | 1920 x 1080 px |
 | Logo boot splash | `logo-distro.png` | 256 x 256 px, PNG transparan |
 
-## 4. Paket yang Dipasang
 
-> Ditulis oleh: **Salman Alfarizy Syahrir**
-
-| No | Paket | Fungsi dan alasan |
-|---|---|---|
-| 1 | htop | Memantau CPU, RAM, dan proses secara real-time |
-| 2 | smartmontools | Memeriksa kesehatan HDD/SSD lewat data S.M.A.R.T. |
-| 3 | testdisk | Memulihkan partisi yang hilang dan berkas yang terhapus |
-| 4 | gparted | Mengatur partisi disk lewat tampilan grafis |
-| 5 | memtester | Menguji RAM untuk mendeteksi memori rusak |
-| 6 | iotop | Memantau aktivitas baca/tulis disk per proses |
-| 7 | nmap | Mendiagnosis jaringan dan memeriksa port |
-| 8 | ncdu | Memeriksa penggunaan ruang disk |
-| 9 | lshw | Menampilkan detail hardware |
-| 10 | gddrescue | Menyalin data dari disk yang mulai rusak |
-
-Paket yang dihapus: `ubuntu-desktop`, `gnome-shell`, `gdm3`, `libreoffice*`, `rhythmbox*`, `thunderbird*`, `aisleriot`, `gnome-mahjongg`, `gnome-mines`, `gnome-sudoku`. Alasannya: diganti XFCE yang lebih ringan dan tidak relevan dengan tema diagnostik.
 
 ## 5. Cara Build (Konfigurasi dari Awal)
 
