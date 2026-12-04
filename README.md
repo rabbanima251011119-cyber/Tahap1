@@ -357,7 +357,7 @@ rm -rf /tmp/* /var/lib/apt/lists/*
 1. Klik **Next** untuk keluar dari chroot. Di halaman Packages biarkan default.
 2. Tab **Kernel**: pilih `5.15.0-204` (`vmlinuz-5.15.0-204-generic` dan `initrd.img-5.15.0-204-generic`). Jangan pilih kernel bawaan `6.8.0-40`, karena initrd bawaan tidak memuat tema Plymouth.
 3. Tab Preseed dan Boot: biarkan default.
-4. Pilih kompresi (**gzip** lebih cepat, **xz** lebih kecil), klik **Generate**, tunggu sampai selesai.
+4. Pilih kompresi (**gzip** lebih cepat, **xz** lebih kecil), klik **Generate**, tunggu sampai 
 
 ## 6. Pengujian
 
