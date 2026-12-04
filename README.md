@@ -290,65 +290,7 @@ update-alternatives --display default.plymouth
 Output terakhir harus menunjuk ke `distro-splash.plymouth`.
 
 
-### Langkah 7. Paket, branding, bahasa, dan skrip login pertama
 
-> Ditulis oleh: **Titin Safitri**
-
-Pasang 10 paket:
-
-```bash
-apt install -y htop smartmontools testdisk gparted memtester iotop nmap ncdu lshw gddrescue
-```
-
-Ganti nama distro (jangan ubah `ID_LIKE` dan `VERSION_CODENAME`):
-
-```bash
-sed -i 's/^PRETTY_NAME=.*/PRETTY_NAME="MedicOS"/' /etc/os-release
-sed -i 's/^NAME=.*/NAME="MedicOS"/' /etc/os-release
-sed -i 's/^DISTRIB_DESCRIPTION=.*/DISTRIB_DESCRIPTION="MedicOS"/' /etc/lsb-release
-cat /etc/os-release
-```
-
-Zona waktu dan locale:
-
-```bash
-ln -sf /usr/share/zoneinfo/Asia/Makassar /etc/localtime
-echo "Asia/Makassar" > /etc/timezone
-locale-gen en_US.UTF-8 id_ID.UTF-8
-update-locale LANG=en_US.UTF-8
-```
-
-Skrip first-login (berjalan sekali per pengguna):
-
-```bash
-mkdir -p /usr/local/bin /etc/skel/.config/autostart
-cat << 'EOF' > /usr/local/bin/first-login.sh
-#!/bin/bash
-FLAG="$HOME/.first_login_done"
-if [ ! -f "$FLAG" ]; then
-  xfce4-terminal --hold -e "bash -c 'echo Selamat datang di MedicOS!; uname -a; echo Konfigurasi awal berhasil dijalankan.'"
-  touch "$FLAG"
-fi
-EOF
-chmod +x /usr/local/bin/first-login.sh
-```
-
-```bash
-cat << 'EOF' > /etc/skel/.config/autostart/first-login.desktop
-[Desktop Entry]
-Type=Application
-Name=First Login Setup
-Exec=/usr/local/bin/first-login.sh
-X-GNOME-Autostart-enabled=true
-EOF
-```
-
-Bersihkan cache:
-
-```bash
-apt clean
-rm -rf /tmp/* /var/lib/apt/lists/*
-```
 
 ### Langkah 8. Atur Cubic dan generate ISO
 
