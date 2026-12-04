@@ -3,7 +3,7 @@
 Distro Linux kustom untuk **diagnostik dan rescue**, berbasis **Ubuntu 22.04.5 LTS (Jammy Jellyfish)**, dibuat dengan **Cubic**, desktop **XFCE** + LightDM.
 
 > Proyek Mata Kuliah Sistem Operasi, Tahap 1. Kelompok 3.
-> Dosen: [nama dosen]
+> Dosen: Jeffry, S.Kom., M.T.
 
 ## Daftar Isi
 
