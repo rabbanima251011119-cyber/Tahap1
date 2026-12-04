@@ -186,7 +186,59 @@ autologin-session=xfce
 EOF
 ```
 
+### Langkah 5. Wallpaper desktop dan layar login
 
+> Ditulis oleh: **Mutmainnah**
+
+```bash
+mkdir -p /usr/share/backgrounds/distro-custom
+cd /usr/share/backgrounds/distro-custom
+```
+
+Drag-and-drop `wallpaper-distro.png` ke jendela terminal Cubic, klik **Copy** di pojok kanan atas, lalu cek dengan `ls`. Atur izin:
+
+```bash
+chmod 755 /usr/share/backgrounds/distro-custom
+chmod 644 /usr/share/backgrounds/distro-custom/wallpaper-distro.png
+```
+
+Wallpaper default untuk semua pengguna baru:
+
+```bash
+mkdir -p /etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml
+cat << 'EOF' > /etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-desktop.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<channel name="xfce4-desktop" version="1.0">
+ <property name="backdrop" type="empty">
+ <property name="screen0" type="empty">
+ <property name="monitorVirtual1" type="empty">
+ <property name="workspace0" type="empty">
+ <property name="last-image" type="string" value="/usr/share/backgrounds/distro-custom/wallpaper-distro.png"/>
+ <property name="image-style" type="int" value="5"/>
+ </property>
+ </property>
+ <property name="monitor0" type="empty">
+ <property name="workspace0" type="empty">
+ <property name="last-image" type="string" value="/usr/share/backgrounds/distro-custom/wallpaper-distro.png"/>
+ <property name="image-style" type="int" value="5"/>
+ </property>
+ </property>
+ </property>
+ </property>
+</channel>
+EOF
+```
+
+Wallpaper layar login:
+
+```bash
+cat << 'EOF' > /etc/lightdm/lightdm-gtk-greeter.conf
+[greeter]
+background=/usr/share/backgrounds/distro-custom/wallpaper-distro.png
+theme-name=Greybird
+icon-theme-name=elementary-xfce-dark
+EOF
+```
 
 ### Langkah 6. Boot splash Plymouth
 
