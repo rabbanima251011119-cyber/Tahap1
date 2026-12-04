@@ -359,7 +359,6 @@ rm -rf /tmp/* /var/lib/apt/lists/*
 3. Tab Preseed dan Boot: biarkan default.
 4. Pilih kompresi (**gzip** lebih cepat, **xz** lebih kecil), klik **Generate**, tunggu sampai selesai.
 
-
 ## 6. Pengujian
 
 > Ditulis oleh: **Muhammad Ali R**
