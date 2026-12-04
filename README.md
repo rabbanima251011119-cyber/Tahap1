@@ -425,7 +425,7 @@ Setiap anggota mengunggah berkas dan menulis bagian README yang tertera di bawah
 |---|---|---|
 | Fharhan Sumardi Saputra | `README.md` (kerangka) | 1. Identitas, 2. Ringkasan, Langkah 1 |
 | Nur Hadelya Mustari | `tahap1/assets/logo-distro.png` dan `wallpaper-distro.png` | 3. Spesifikasi Bahan dan Lingkungan |
-| Meilda Dwi Indriyanti | - | Langkah 2 dan Langkah 3 |
+| Meilda Dwi Indriyanti | `tahap1/scripts/setup-xfce.sh` | Langkah 2 dan Langkah 3 |
 | Farid Wadipraja | `tahap1/config/lightdm/50-xfce-default.conf` dan `50-live-autologin.conf` | Langkah 4 |
 | Mutmainnah | `tahap1/config/lightdm/lightdm-gtk-greeter.conf` | Langkah 5 |
 | Anugrah Aprilia | `tahap1/config/plymouth/distro-splash.plymouth` dan `distro-splash.script` | Langkah 6 |
