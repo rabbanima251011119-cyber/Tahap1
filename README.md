@@ -1,9 +1,9 @@
 # MedicOS
 
-Distro Linux custom untuk **diagnostik dan rescue**, berbasis **Ubuntu 22.04.5 LTS (Jammy Jellyfish)**, dibuat dengan **Cubic**, desktop **XFCE** + LightDM.
+Distro Linux kustom untuk **diagnostik dan rescue**, berbasis **Ubuntu 22.04.5 LTS (Jammy Jellyfish)**, dibuat dengan **Cubic**, desktop **XFCE** + LightDM.
 
 > Proyek Mata Kuliah Sistem Operasi, Tahap 1. Kelompok 3.
-> Dosen: Jeffry S.Kom., M.T.
+> Dosen: [nama dosen]
 
 ## Daftar Isi
 
@@ -14,10 +14,12 @@ Distro Linux custom untuk **diagnostik dan rescue**, berbasis **Ubuntu 22.04.5 L
 5. [Cara Build (Konfigurasi dari Awal)](#5-cara-build-konfigurasi-dari-awal)
 6. [Pengujian](#6-pengujian)
 7. [Troubleshooting](#7-troubleshooting)
-8. [Download ISO](#8-download-iso)
-9. [Struktur Repositori](#9-struktur-repositori)
+8. [Struktur Repositori](#8-struktur-repositori)
+9. [Kontribusi Anggota](#9-kontribusi-anggota)
 
 ## 1. Identitas Kelompok
+
+> Ditulis oleh: **Fharhan Sumardi Saputra**
 
 | Nama | NIM |
 |---|---|
@@ -26,13 +28,15 @@ Distro Linux custom untuk **diagnostik dan rescue**, berbasis **Ubuntu 22.04.5 L
 | Meilda Dwi Indriyanti | 251011100 |
 | Farid Wadipraja | 251011141 |
 | Mutmainnah | 251011099 |
-| ⁠Anugrah aprilia | 251011027 |
-| Titin safitri | 251011011 |
+| Anugrah Aprilia | 251011027 |
+| Titin Safitri | 251011011 |
 | Marliza Binti Mingkas | 251011094 |
-| ⁠muhammad ali r | 251011119 |
+| Muhammad Ali R | 251011119 |
 | Salman Alfarizy Syahrir | 251011149 |
 
 ## 2. Ringkasan Distro
+
+> Ditulis oleh: **Fharhan Sumardi Saputra**
 
 | Item | Nilai |
 |---|---|
@@ -46,6 +50,8 @@ Distro Linux custom untuk **diagnostik dan rescue**, berbasis **Ubuntu 22.04.5 L
 
 ## 3. Spesifikasi Bahan dan Lingkungan
 
+> Ditulis oleh: **Nur Hadelya Mustari**
+
 | Komponen | Spesifikasi |
 |---|---|
 | OS host build | Ubuntu 22.04 / 24.04 LTS (native atau VM) |
@@ -58,10 +64,12 @@ Aset gambar (taruh di `tahap1/assets/`):
 
 | Aset | File | Ukuran |
 |---|---|---|
-| Wallpaper desktop dan login | `wallpaper-distro.jpg` | 1920 x 1080 px |
+| Wallpaper desktop dan login | `wallpaper-distro.png` | 1920 x 1080 px |
 | Logo boot splash | `logo-distro.png` | 256 x 256 px, PNG transparan |
 
 ## 4. Paket yang Dipasang
+
+> Ditulis oleh: **Salman Alfarizy Syahrir**
 
 | No | Paket | Fungsi dan alasan |
 |---|---|---|
@@ -84,6 +92,8 @@ Semua perintah pada langkah 2 sampai 7 diketik di **terminal virtual Cubic** (pr
 
 ### Langkah 1. Pasang Cubic dan buat project
 
+> Ditulis oleh: **Fharhan Sumardi Saputra**
+
 Di terminal host:
 
 ```bash
@@ -105,6 +115,8 @@ Di Cubic:
 
 ### Langkah 2. Update repositori
 
+> Ditulis oleh: **Meilda Dwi Indriyanti**
+
 ```bash
 apt update
 apt-add-repository universe
@@ -112,6 +124,8 @@ apt-add-repository multiverse
 ```
 
 ### Langkah 3. Ganti desktop ke XFCE dan LightDM
+
+> Ditulis oleh: **Meilda Dwi Indriyanti**
 
 ```bash
 DEBIAN_FRONTEND=noninteractive apt install -y xfce4 xfce4-goodies lightdm lightdm-gtk-greeter xfce4-terminal network-manager-gnome
@@ -143,6 +157,8 @@ apt install -y ubiquity ubiquity-frontend-gtk casper
 
 ### Langkah 4. Autologin untuk sesi Live
 
+> Ditulis oleh: **Farid Wadipraja**
+
 Cek username sesi live:
 
 ```bash
@@ -172,16 +188,18 @@ EOF
 
 ### Langkah 5. Wallpaper desktop dan layar login
 
+> Ditulis oleh: **Mutmainnah**
+
 ```bash
 mkdir -p /usr/share/backgrounds/distro-custom
 cd /usr/share/backgrounds/distro-custom
 ```
 
-Drag-and-drop `wallpaper-distro.jpg` ke jendela terminal Cubic, klik **Copy** di pojok kanan atas, lalu cek dengan `ls`. Atur izin:
+Drag-and-drop `wallpaper-distro.png` ke jendela terminal Cubic, klik **Copy** di pojok kanan atas, lalu cek dengan `ls`. Atur izin:
 
 ```bash
 chmod 755 /usr/share/backgrounds/distro-custom
-chmod 644 /usr/share/backgrounds/distro-custom/wallpaper-distro.jpg
+chmod 644 /usr/share/backgrounds/distro-custom/wallpaper-distro.png
 ```
 
 Wallpaper default untuk semua pengguna baru:
@@ -195,13 +213,13 @@ cat << 'EOF' > /etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-desktop.
  <property name="screen0" type="empty">
  <property name="monitorVirtual1" type="empty">
  <property name="workspace0" type="empty">
- <property name="last-image" type="string" value="/usr/share/backgrounds/distro-custom/wallpaper-distro.jpg"/>
+ <property name="last-image" type="string" value="/usr/share/backgrounds/distro-custom/wallpaper-distro.png"/>
  <property name="image-style" type="int" value="5"/>
  </property>
  </property>
  <property name="monitor0" type="empty">
  <property name="workspace0" type="empty">
- <property name="last-image" type="string" value="/usr/share/backgrounds/distro-custom/wallpaper-distro.jpg"/>
+ <property name="last-image" type="string" value="/usr/share/backgrounds/distro-custom/wallpaper-distro.png"/>
  <property name="image-style" type="int" value="5"/>
  </property>
  </property>
@@ -216,13 +234,15 @@ Wallpaper layar login:
 ```bash
 cat << 'EOF' > /etc/lightdm/lightdm-gtk-greeter.conf
 [greeter]
-background=/usr/share/backgrounds/distro-custom/wallpaper-distro.jpg
+background=/usr/share/backgrounds/distro-custom/wallpaper-distro.png
 theme-name=Greybird
 icon-theme-name=elementary-xfce-dark
 EOF
 ```
 
 ### Langkah 6. Boot splash Plymouth
+
+> Ditulis oleh: **Anugrah Aprilia**
 
 ```bash
 apt install -y plymouth plymouth-themes linux-image-generic linux-headers-generic
@@ -270,6 +290,8 @@ update-alternatives --display default.plymouth
 Output terakhir harus menunjuk ke `distro-splash.plymouth`.
 
 ### Langkah 7. Paket, branding, bahasa, dan skrip login pertama
+
+> Ditulis oleh: **Titin Safitri**
 
 Pasang 10 paket:
 
@@ -329,12 +351,16 @@ rm -rf /tmp/* /var/lib/apt/lists/*
 
 ### Langkah 8. Atur Cubic dan generate ISO
 
+> Ditulis oleh: **Marliza Binti Mingkas**
+
 1. Klik **Next** untuk keluar dari chroot. Di halaman Packages biarkan default.
 2. Tab **Kernel**: pilih `5.15.0-204` (`vmlinuz-5.15.0-204-generic` dan `initrd.img-5.15.0-204-generic`). Jangan pilih kernel bawaan `6.8.0-40`, karena initrd bawaan tidak memuat tema Plymouth.
 3. Tab Preseed dan Boot: biarkan default.
 4. Pilih kompresi (**gzip** lebih cepat, **xz** lebih kecil), klik **Generate**, tunggu sampai selesai.
 
 ## 6. Pengujian
+
+> Ditulis oleh: **Muhammad Ali R**
 
 1. Buat VM baru di VirtualBox: RAM 2 sampai 4 GB, 2 CPU, disk 25 GB, Video Memory 64 sampai 128 MB, Graphics Controller VMSVGA.
 2. Pasang ISO hasil Cubic di Optical Drive, lalu jalankan VM.
@@ -351,6 +377,8 @@ cat /usr/local/bin/first-login.sh
 
 ## 7. Troubleshooting
 
+> Ditulis oleh: **Salman Alfarizy Syahrir**
+
 | Masalah | Penyebab | Solusi |
 |---|---|---|
 | `Permission denied` dan "are you root?" saat `apt install` | Perintah diketik di terminal host, bukan terminal Cubic | Jalankan di terminal `root@cubic:~#` |
@@ -364,18 +392,42 @@ cat /usr/local/bin/first-login.sh
 | `error: invalid magic number` saat boot ISO | [isi penyebab dan solusi yang berhasil] | [isi] |
 | `PRETTY_NAME` kembali menjadi teks Ubuntu | Opsi "Update the release description" tercentang di Cubic | Hilangkan centang opsi tersebut lalu generate ulang |
 
-## 8. Download ISO
-
-ISO tidak diunggah ke GitHub karena ukurannya besar.
-
-## 9. Struktur Repositori
+## 8. Struktur Repositori
 
 ```text
 .
 ├── README.md
 └── tahap1/
+    ├── packages.md
     ├── assets/
-    │   ├── wallpaper-distro.jpg
-    │   └── logo-distro.png
+    │   ├── logo-distro.png
+    │   └── wallpaper-distro.png
+    ├── config/
+    │   ├── lightdm/
+    │   │   ├── 50-xfce-default.conf
+    │   │   ├── 50-live-autologin.conf
+    │   │   └── lightdm-gtk-greeter.conf
+    │   └── plymouth/
+    │       ├── distro-splash.plymouth
+    │       └── distro-splash.script
+    ├── scripts/
+    │   └── first-login.sh
     └── screenshots/
 ```
+
+## 9. Kontribusi Anggota
+
+Setiap anggota mengunggah berkas dan menulis bagian README yang tertera di bawah dari akun GitHub masing-masing.
+
+| Anggota | Berkas di repositori | Bagian README |
+|---|---|---|
+| Fharhan Sumardi Saputra | `README.md` (kerangka) | 1. Identitas, 2. Ringkasan, Langkah 1 |
+| Nur Hadelya Mustari | `tahap1/assets/logo-distro.png` dan `wallpaper-distro.png` | 3. Spesifikasi Bahan dan Lingkungan |
+| Meilda Dwi Indriyanti | - | Langkah 2 dan Langkah 3 |
+| Farid Wadipraja | `tahap1/config/lightdm/50-xfce-default.conf` dan `50-live-autologin.conf` | Langkah 4 |
+| Mutmainnah | `tahap1/config/lightdm/lightdm-gtk-greeter.conf` | Langkah 5 |
+| Anugrah Aprilia | `tahap1/config/plymouth/distro-splash.plymouth` dan `distro-splash.script` | Langkah 6 |
+| Titin Safitri | `tahap1/scripts/first-login.sh` | Langkah 7 |
+| Marliza Binti Mingkas | `tahap1/screenshots/` (proses build di Cubic) | Langkah 8 |
+| Muhammad Ali R | `tahap1/screenshots/` (instalasi, boot dari disk, login) | 6. Pengujian |
+| Salman Alfarizy Syahrir | `tahap1/packages.md` | 4. Paket yang Dipasang, 7. Troubleshooting |
