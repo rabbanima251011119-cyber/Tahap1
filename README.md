@@ -113,47 +113,6 @@ Di Cubic:
 4. **Hilangkan centang** "Update the release description", supaya `PRETTY_NAME` tidak ditimpa Cubic.
 5. Klik **Next** sampai halaman snap. Biarkan semua snap (tidak ada yang dihapus), klik **Customize** sampai muncul terminal `root@cubic:~#`.
 
-### Langkah 2. Update repositori
-
-> Ditulis oleh: **Meilda Dwi Indriyanti**
-
-```bash
-apt update
-apt-add-repository universe
-apt-add-repository multiverse
-```
-
-### Langkah 3. Ganti desktop ke XFCE dan LightDM
-
-> Ditulis oleh: **Meilda Dwi Indriyanti**
-
-```bash
-DEBIAN_FRONTEND=noninteractive apt install -y xfce4 xfce4-goodies lightdm lightdm-gtk-greeter xfce4-terminal network-manager-gnome
-```
-
-Jadikan LightDM display manager bawaan:
-
-```bash
-echo "lightdm shared/default-x-display-manager select lightdm" | debconf-set-selections
-echo "/usr/sbin/lightdm" > /etc/X11/default-display-manager
-dpkg-reconfigure -f noninteractive lightdm
-cat /etc/X11/default-display-manager
-```
-
-Output harus `/usr/sbin/lightdm`. Hapus GNOME dan aplikasi berat:
-
-```bash
-apt purge -y ubuntu-desktop gnome-shell gdm3 libreoffice* rhythmbox* thunderbird* aisleriot gnome-mahjongg gnome-mines gnome-sudoku
-apt autoremove -y
-```
-
-Pasang ulang installer dan live-boot (wajib):
-
-```bash
-apt install -y ubiquity ubiquity-frontend-gtk casper
-```
-
-> Pesan `ERROR couldn't connect to zsys daemon` aman diabaikan.
 
 ### Langkah 4. Autologin untuk sesi Live
 
