@@ -48,7 +48,24 @@ Distro Linux kustom untuk **diagnostik dan rescue**, berbasis **Ubuntu 22.04.5 L
 | Zona waktu | Asia/Makassar |
 | Locale | en_US.UTF-8 dan id_ID.UTF-8 |
 
+## 3. Spesifikasi Bahan dan Lingkungan
 
+> Ditulis oleh: **Nur Hadelya Mustari**
+
+| Komponen | Spesifikasi |
+|---|---|
+| OS host build | Ubuntu 22.04 / 24.04 LTS (native atau VM) |
+| RAM dan disk | RAM minimal 8 GB, disk kosong minimal 50 GB |
+| ISO induk | `ubuntu-22.04.5-desktop-amd64.iso` |
+| Alat remaster | Cubic dari PPA `ppa:cubic-wizard/release` |
+| Alat uji | Oracle VirtualBox |
+
+Aset gambar (taruh di `tahap1/assets/`):
+
+| Aset | File | Ukuran |
+|---|---|---|
+| Wallpaper desktop dan login | `wallpaper-distro.png` | 1920 x 1080 px |
+| Logo boot splash | `logo-distro.png` | 256 x 256 px, PNG transparan |
 
 ## 4. Paket yang Dipasang
 
