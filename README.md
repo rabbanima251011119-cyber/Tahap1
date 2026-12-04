@@ -244,6 +244,50 @@ EOF
 
 > Ditulis oleh: **Anugrah Aprilia**
 
+```bash
+apt install -y plymouth plymouth-themes linux-image-generic linux-headers-generic
+mkdir -p /usr/share/plymouth/themes/distro-splash
+cd /usr/share/plymouth/themes/distro-splash
+```
+
+Drag-and-drop `logo-distro.png` ke terminal Cubic, klik **Copy**, cek dengan `ls`. Buat berkas tema:
+
+```bash
+cat << 'EOF' > /usr/share/plymouth/themes/distro-splash/distro-splash.plymouth
+[Plymouth Theme]
+Name=Distro Custom Splash
+Description=Splash screen kustom tugas proyek Sistem Operasi
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/distro-splash
+ScriptFile=/usr/share/plymouth/themes/distro-splash/distro-splash.script
+EOF
+```
+
+```bash
+cat << 'EOF' > /usr/share/plymouth/themes/distro-splash/distro-splash.script
+Window.SetBackgroundTopColor(0.08, 0.10, 0.14);
+Window.SetBackgroundBottomColor(0.05, 0.06, 0.09);
+
+logo.image = Image("logo-distro.png");
+logo.sprite = Sprite(logo.image);
+logo.sprite.SetX(Window.GetWidth() / 2 - logo.image.GetWidth() / 2);
+logo.sprite.SetY(Window.GetHeight() / 2 - logo.image.GetHeight() / 2);
+logo.sprite.SetOpacity(1);
+EOF
+```
+
+Aktifkan tema dan bangun ulang initramfs:
+
+```bash
+update-alternatives --install /usr/share/plymouth/themes/default.plymouth default.plymouth /usr/share/plymouth/themes/distro-splash/distro-splash.plymouth 200
+update-alternatives --set default.plymouth /usr/share/plymouth/themes/distro-splash/distro-splash.plymouth
+update-initramfs -u -k all
+update-alternatives --display default.plymouth
+```
+
+Output terakhir harus menunjuk ke `distro-splash.plymouth`.
 
 
 ### Langkah 7. Paket, branding, bahasa, dan skrip login pertama
