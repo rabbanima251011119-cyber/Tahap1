@@ -360,22 +360,7 @@ rm -rf /tmp/* /var/lib/apt/lists/*
 3. Tab Preseed dan Boot: biarkan default.
 4. Pilih kompresi (**gzip** lebih cepat, **xz** lebih kecil), klik **Generate**, tunggu sampai selesai.
 
-## 6. Pengujian
 
-> Ditulis oleh: **Muhammad Ali R**
-
-1. Buat VM baru di VirtualBox: RAM 2 sampai 4 GB, 2 CPU, disk 25 GB, Video Memory 64 sampai 128 MB, Graphics Controller VMSVGA.
-2. Pasang ISO hasil Cubic di Optical Drive, lalu jalankan VM.
-3. Cek mode Live: splash Plymouth menampilkan logo, masuk desktop XFCE tanpa layar login, wallpaper tampil, jendela first-login muncul.
-4. Instal ke disk lewat ikon **Install**, restart dari disk, lalu cek splash, layar login dengan wallpaper, login berhasil, dan 10 paket bisa dijalankan.
-5. Verifikasi tambahan di terminal sistem terinstal:
-
-```bash
-cat /etc/os-release
-timedatectl
-locale
-cat /usr/local/bin/first-login.sh
-```
 
 ## 7. Troubleshooting
 
